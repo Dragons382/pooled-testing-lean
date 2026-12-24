@@ -51,7 +51,7 @@ $$
 For equal independent infection probabilities, it recovers
 
 $$
-p\geq\frac{3-\sqrt{5}}{2}\approx0.381966.
+p \geq \frac{3-\sqrt{5}}{2} \approx 0.381966
 $$
 
 ## Research manuscript
@@ -87,16 +87,27 @@ No sorryAx occurs in the four audited declarations.
 
 ## Reproducing the verification
 
-Clone this repository with Lean and Elan installed:
+The project uses a pinned Lean toolchain and Mathlib
+dependency configuration.
 
-    git clone https://github.com/Dragons382/pooled-testing-lean.git
-    cd pooled-testing-lean
-    lake update
-    lake exe cache get
-    lake env lean PooledTesting.lean
+For a fresh clone:
 
-The Lean toolchain and Mathlib revision are pinned.
-Standalone reproduction remains to be independently tested.
+```bash
+git clone https://github.com/Dragons382/pooled-testing-lean.git
+cd pooled-testing-lean
+lake exe cache get
+lake env lean PooledTesting.lean
+```
+
+The committed `lake-manifest.json` records resolved
+dependency versions. Preserve this lockfile when reproducing
+the original environment; avoid running `lake update`
+unless intentionally changing dependencies.
+
+Independent clean-environment reproduction remains pending.
+
+The original runner and verification records are preserved
+for provenance.
 
 ## Significance
 
@@ -140,3 +151,33 @@ mathematical discovery, rigorous proof construction
 and reproducible formal verification.
 
 [GitHub — Dragons382](https://github.com/Dragons382)
+
+
+## Formalization scope
+
+The four principal Lean declarations have passed local
+kernel verification and standard axiom audits.
+
+For transparent mathematical review, the repository provides:
+
+- [Complete formal source](./PooledTesting.lean)
+- [Formalization scope report](./formalization-scope.txt)
+- [Elaborated theorem signatures and axiom audit](./scope-verification.log)
+
+The intended mathematical model permits arbitrary finite
+adaptive decision trees, arbitrary nonempty pools,
+arbitrary joint infection distributions, and requires
+correct classification on every binary infection
+configuration, including configurations of probability zero.
+
+Independent reviewers are invited to check the precise
+correspondence between these manuscript assumptions and
+the Lean definitions and theorem signatures.
+
+The four successful axiom audits establish the formal
+declarations relative to their definitions. They do not,
+by themselves, establish full semantic correspondence
+with every claim in the manuscript.
+
+Corollary 5 and the numerical examples are not included
+in the reported four-declaration certification.
