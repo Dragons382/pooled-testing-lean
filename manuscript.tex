@@ -1,0 +1,211 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\zo}{\{0,1\}}
+
+\title[When is pooled testing useless?]{When is pooled testing useless?\\ A pairwise rule for linked infections}
+\author{[Author name]}
+\date{Draft of December 2026. Not refereed.}
+
+\begin{document}
+\begin{abstract}
+In group testing one looks for the infected members of a population with tests that can be applied to pooled samples. Ungar proved in 1960 that if $n$ people are infected independently with probability $p$, then no adaptive strategy beats testing them one by one exactly when $p\ge(3-\sqrt5)/2$. We remove the independence assumption. For an arbitrary joint law of the infections, one-by-one testing is optimal among all adaptive strategies if and only if it is optimal for every pair of people once the status of everybody else is known. For exchangeable infections the rule is the Fibonacci-type inequality $w_m\le w_{m+1}+w_{m+2}$, where $w_m$ is the probability of a given configuration with $m$ infected people. We also bound, for every joint law, the largest possible saving from pooling.
+\end{abstract}
+\maketitle
+
+\section{The idea in plain language}
+
+In 1943 Robert Dorfman \cite{Do} described a cheap way to screen army recruits for syphilis. Mix blood from several people and test the mixture once. If it is clean, everybody in the pool is cleared by a single test. If not, look closer. The same idea is used for blood donations, for virus testing and in industrial inspection.
+
+Pooling pays off when few people are sick. When many are sick, most pools come back positive and the pooled test is wasted. Ungar \cite{Un} found the exact turning point: if people fall ill independently, pooling stops helping when about $38\%$ are sick. The number comes from the golden ratio.
+
+But infections are linked. Families, hospital wards and outbreaks are the normal case. This paper gives the exact rule for linked infections:
+
+\begin{quote}
+\emph{Pooling is useless for the whole group if and only if it is useless for every pair of people, whatever the status of all the others.}
+\end{quote}
+
+For one pair the rule is easy to state. Suppose we know the status of everybody except Ann and Bob. Pooling the two is useless when ``both are healthy'' is no more likely than ``Ann is sick'', and no more likely than ``Bob is sick''. So a question about every possible strategy for $n$ people becomes a finite list of comparisons between two people.
+
+\section{Results}
+
+\subsection*{Setting}
+A state is $x\in\zo^n$, where $x_i=1$ means that person $i$ is infected. A test is a nonempty set $S\subset\{1,\dots,n\}$. It is positive if $x_i=1$ for some $i\in S$, and negative otherwise. An \emph{algorithm} $T$ is a finite binary decision tree of tests whose leaves name a state. It is \emph{correct} if it names $x$ for every $x\in\zo^n$. Let $L_T(x)$ be the number of tests used on $x$. Testing one by one uses $n$ tests.
+
+Let $\mu$ be any probability law on $\zo^n$. If $x_i=0$ we write $x+i$ for the state with $x_i$ changed to $1$. For $x_i=0$ let
+\[
+d_i(x)=\max_{j\ne i,\;x_j=0}\bigl(\mu(x)-\mu(x+i)-\mu(x+i+j)\bigr)_+ ,
+\]
+with $d_i(x)=0$ if there is no such $j$, and let $D(\mu)=\sum_x\sum_{i:\,x_i=0}d_i(x)$.
+
+\begin{theorem}\label{thm:bound}
+For every law $\mu$ and every correct algorithm $T$, $\ \E_\mu L_T\ge n-D(\mu)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:rule}
+For every law $\mu$ on $\zo^n$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em]
+\item No correct algorithm has $\E_\mu L_T<n$; that is, one-by-one testing is optimal.
+\item For all $i\ne j$ and all $x$ with $x_i=x_j=0$,
+\begin{equation}\label{eq:rule}
+\mu(x)\le\mu(x+i)+\mu(x+i+j).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Fix the status of everybody except $i$ and $j$. Then \eqref{eq:rule} says that ``both healthy'' is at most as likely as ``$i$ is infected''. If $\mu$ is positive everywhere, correctness on every state is the same as making no error with probability one.
+
+\begin{corollary}[Independent infections]\label{cor:ind}
+If person $i$ is infected independently with probability $p_i\in(0,1)$ and $q_i=1-p_i$, one-by-one testing is optimal if and only if $q_iq_j\le p_i$ for all $i\ne j$.
+\end{corollary}
+
+This is the theorem of Ungar \cite{Un} for equal $p_i$, where $q^2\le p$ means $p\ge(3-\sqrt5)/2\approx0.382$. For different $p_i$, Yao and Hwang \cite{YH} gave a necessary and sufficient condition.
+
+\begin{corollary}[Exchangeable infections]\label{cor:exch}
+Let $\mu(x)=w_m$ whenever $x$ has $m$ infected people. One-by-one testing is optimal if and only if
+\[
+w_m\le w_{m+1}+w_{m+2}\qquad(0\le m\le n-2).
+\]
+\end{corollary}
+
+For independent infections $w_{m+1}/w_m=p/q$, and the rule becomes $1\le r+r^2$ with $r=p/q$. This is where the golden ratio comes from. Landolfi and Lall \cite{LL} study Dorfman's two-stage scheme for exchangeable infections.
+
+\begin{corollary}[Infections that reinforce each other]\label{cor:fkg}
+Let $\mu>0$ satisfy $\mu(x\vee y)\,\mu(x\wedge y)\ge\mu(x)\,\mu(y)$ for all $x,y$. Then \eqref{eq:rule} holds for all $x$ as soon as it holds for $x=0$. So it is enough to compare each pair when everybody else is healthy.
+\end{corollary}
+
+This covers the usual models in which an infected contact only raises a person's risk, such as ferromagnetic Ising models. The list of comparisons then has length $n(n-1)$.
+
+\subsection*{Example: linked infections have no cutoff of Ungar's kind}
+A family lives through an outbreak with probability $1/2$. In an outbreak each member is infected with probability $0.9$, otherwise with probability $0.1$, independently in each case. Everybody's risk is $50\%$, far above Ungar's cutoff. For two people the rule holds, since $0.41\le0.09+0.41$. For three people it fails at $m=0$, since $0.365>0.045+0.045$. The best possible expected numbers of tests, computed exactly by dynamic programming, are as follows.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Family size & 2 & 3 & 4\\
+\midrule
+Independent, risk $50\%$ & 2 & 3 & 4\\
+Linked as above, risk $50\%$ & 2 & 2.725 & 3.479\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+More drastically, let everybody be infected with probability $p<1$, and nobody otherwise. Test one pool of all $n$ people, and test one by one if it is positive. The expected number of tests is $1+pn$, which is less than $n$ for $n>1/(1-p)$. So for linked infections no level of risk below $100\%$ makes pooling useless by itself.
+
+\subsection*{Example: just below Ungar's cutoff}
+For independent infections with $q^2\ge p$ we have $D(\mu)\le nq(1-p/q-p^2/q^2)=n(q^2-p)/q$, so Theorem \ref{thm:bound} gives
+\[
+\frac{\E L_T}{n}\ \ge\ \frac{1-q^2}{q}.
+\]
+At $p=0.37$ this is $0.957$. The entropy bound $H(p)=-p\log_2p-q\log_2q$ gives $0.951$ there, and testing in pairs uses $(3-q-q^2)/2=0.987$ tests per person. For smaller $p$, such as $p=0.36$, the entropy bound is the better one.
+
+\section{Proof of Theorem \ref{thm:bound}}
+
+The plan is to remove the pooled tests from $T$ one at a time, starting at the bottom of the tree, and to control the cost of each removal.
+
+\subsection*{Preparation}
+For a node $v$ let $F_v\subset\zo^n$ be the set of states that reach $v$, and let $N_v$ be the union of the pools that were negative on the way to $v$. A state lies in $F_v$ if and only if it vanishes on $N_v$ and meets every pool that was positive on the way. Hence
+\begin{equation}\label{eq:up}
+x\in F_v,\ i\notin N_v,\ x_i=0\quad\Longrightarrow\quad x+i\in F_v .
+\end{equation}
+Remove from $T$ all tests whose outcome is already determined, and replace each pool $S$ at a node $v$ by $S\setminus N_v$. This changes no outcome and increases no $L_T(x)$. So we assume $S\cap N_v=\emptyset$ for the pool $S$ at $v$. Call a test \emph{single} if $|S|=1$ and \emph{pooled} if $|S|\ge2$.
+
+\begin{lemma}\label{lem:single}
+Suppose that all tests at $v$ and below $v$ are single. Let $x\in F_v$, and suppose that changing the $i$-th coordinate of $x$ gives another state in $F_v$. Then $i$ is tested at or below $v$ on the path of $x$. In particular this holds whenever $i\notin N_v$ and $x_i=0$.
+\end{lemma}
+\begin{proof}
+Otherwise both states would follow the same path from $v$ to the same leaf, and $T$ would not be correct. The last statement follows from \eqref{eq:up}.
+\end{proof}
+
+\subsection*{Removing one pooled test}
+Let $v$ be a node with a pooled test $S=\{a_1,\dots,a_s\}$, $s\ge2$, below which all tests are single. Let $T_0$ and $T_1$ be the subtrees for a negative and a positive outcome, with $L_0(x)$ and $L_1(x)$ tests. Replace the subtree at $v$ by this procedure.
+\begin{itemize}[leftmargin=2em]
+\item Test $a_1,a_2,\dots$ one at a time until one is positive or all are negative.
+\item If all are negative, run $T_0$.
+\item If $a_t$ is the first positive one, run $T_1$, leaving out all tests of $a_1,\dots,a_t$, whose results are known.
+\end{itemize}
+The new tree is correct and has one pooled test fewer. Write $x\in F_v$ as $x=(z,y)$, where $y\subset S$ is the set of infected people in $S$ and $z$ is the state outside $S$.
+
+\emph{Case $y=\emptyset$.} The number of tests below and at $v$ changes from $1+L_0(x)$ to $s+L_0(x)$. The change is $s-1$.
+
+\emph{Case $y\ne\emptyset$.} Let $a_t$ be the first element of $y$. The people $a_1,\dots,a_{t-1}$ are healthy and not in $N_v$, so by Lemma \ref{lem:single}, applied to $T_1$, each of them is tested in $T_1$ on the path of $x$. So the number of tests changes from $1+L_1(x)$ to at most $t+L_1(x)-(t-1)-g(x)$, where $g(x)=1$ if $a_t$ is tested in $T_1$ on the path of $x$, and $g(x)=0$ otherwise. The change is at most $-g(x)$.
+
+\begin{lemma}\label{lem:one}
+Let $(z,\emptyset)\in F_v$. Then $g(z,y)=1$ for all nonempty $y\subset S$, except possibly for one set $y$, and that set has a single element.
+\end{lemma}
+\begin{proof}
+If $|y|\ge2$, then $(z,y\setminus\{a_t\})$ lies in $F_v$ by \eqref{eq:up}, and it meets $S$, so it reaches $T_1$. By Lemma \ref{lem:single}, $a_t$ is tested, so $g(z,y)=1$.
+
+Suppose that $g(z,\{i\})=g(z,\{i'\})=0$ with $i\ne i'$. In $T_1$ the paths of $(z,\{i\})$ and $(z,\{i'\})$ agree up to and including the first test of $i$ or $i'$. There is such a test on the path of $(z,\{i\})$, because there $i'$ is healthy and is tested by Lemma \ref{lem:single}. If this first test is of $i$, then $g(z,\{i\})=1$. If it is of $i'$, it also lies on the path of $(z,\{i'\})$, so $g(z,\{i'\})=1$. Both contradict the assumption.
+\end{proof}
+
+For $(z,\emptyset)\in F_v$ let $j=j(z)$ be the exceptional person of Lemma \ref{lem:one}, or any element of $S$ if there is none. By \eqref{eq:up} all $(z,y)$ lie in $F_v$. For the others the change is at most $0$. Keep only the sets $y=\{i\}$ and $y=\{i,j\}$ with $i\in S\setminus\{j\}$; these $2(s-1)$ sets are different, and none is $\{j\}$. The expected number of tests changes by at most
+\begin{align}
+&\sum_{z:\,(z,\emptyset)\in F_v}\Bigl((s-1)\,\mu(z,\emptyset)-\sum_{i\in S\setminus\{j\}}\bigl(\mu(z,\{i\})+\mu(z,\{i,j\})\bigr)\Bigr)\notag\\
+&\qquad=\sum_{z:\,(z,\emptyset)\in F_v}\ \sum_{i\in S\setminus\{j\}}\bigl(\mu(z,\emptyset)-\mu(z,\{i\})-\mu(z,\{i,j\})\bigr)
+\ \le\sum_{\substack{x\in F_v\\ x\cap S=\emptyset}}\ \sum_{i\in S}d_i(x).\label{eq:charge}
+\end{align}
+
+\subsection*{Removing all pooled tests}
+Repeat this step until no pooled test is left. We say that a step at $v$ with pool $S$ \emph{charges} the pairs $(x,i)$ with $x\in F_v$, $x\cap S=\emptyset$ and $i\in S$. Each pair is charged at most once. Indeed, suppose $(x,i)$ is charged at $v$ and later at $w$. New nodes are single, and all tests below $v$ were single, so $w$ lies above $v$ on the path of $x$. The pool at $w$ contains $i$ and is negative for $x$, so $i\in N_v$. This contradicts $S\cap N_v=\emptyset$.
+
+By \eqref{eq:charge} all steps together raise the expected number of tests by at most $D(\mu)$. The final tree is correct and has only single tests. By Lemma \ref{lem:single} at its root, it tests every person on every path, so it uses at least $n$ tests for every $x$. Hence $\E_\mu L_T+D(\mu)\ge n$.\qed
+
+\section{Proof of Theorem \ref{thm:rule} and the corollaries}
+
+\emph{(b) implies (a).} If \eqref{eq:rule} holds, then $D(\mu)=0$, and Theorem \ref{thm:bound} applies.
+
+\emph{(a) implies (b).} Suppose \eqref{eq:rule} fails for $x,i,j$. Test everybody except $i$ and $j$ one by one. If the results differ from $x$, test $i$ and $j$ one by one. If they agree with $x$, test the pool $\{i,j\}$. If it is negative, stop. If it is positive, test $i$; if $i$ is healthy then $j$ must be infected, and otherwise test $j$. This algorithm is correct. It uses $n-1$ tests on $x$, $n$ tests on $x+j$, $n+1$ tests on $x+i$ and on $x+i+j$, and $n$ tests on all other states. So
+\[
+\E_\mu L_T=n-\bigl(\mu(x)-\mu(x+i)-\mu(x+i+j)\bigr)<n .\qed
+\]
+
+\emph{Corollary \ref{cor:ind}.} Divide \eqref{eq:rule} by the common factor of the people other than $i,j$. It becomes $q_iq_j\le p_iq_j+p_ip_j=p_i$.
+
+\emph{Corollary \ref{cor:exch}.} This is \eqref{eq:rule} for a state $x$ with $m$ infected people.
+
+\emph{Corollary \ref{cor:fkg}.} Let $x_i=x_j=0$. Apply the hypothesis to $x$ and the state in which only $i$ is infected, and then to $x$ and the state in which only $i$ and $j$ are infected:
+\[
+\frac{\mu(x+i)}{\mu(x)}\ge\frac{\mu(0+i)}{\mu(0)},\qquad \frac{\mu(x+i+j)}{\mu(x)}\ge\frac{\mu(0+i+j)}{\mu(0)} .
+\]
+Adding these, \eqref{eq:rule} at $0$ implies \eqref{eq:rule} at $x$.\qed
+
+\section{Limits and open questions}
+
+The results assume perfect tests, and that every person must be classified. Real pooled tests can lose sensitivity when a sample is diluted, which this model leaves out. The rule compares numbers of tests. It says nothing about speed, about cost per sample, or about how to treat a patient.
+
+\begin{question}
+Is there a similar local rule when tests make errors, or when the error rate depends on the size of the pool?
+\end{question}
+
+\begin{question}
+When the rule fails, can the pairs that violate it be used to build a strategy whose saving is within a constant factor of the best possible?
+\end{question}
+
+\begin{question}
+Suppose it is known that exactly $d$ people are infected. Our theorem does not apply, because algorithms may then use this knowledge. Hu, Hwang and Wang conjectured that in the worst case one-by-one testing is optimal when $d\ge n/3$; see \cite{AJS}. Can the removal argument be adapted?
+\end{question}
+
+\subsection*{Disclosure}
+This draft, including the proofs, was prepared with the AI system Claude (Anthropic). It has not been refereed or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{AJS} M. Aldridge, O. Johnson and J. Scarlett, Group testing: an information theory perspective, arXiv:1902.06002.
+\bibitem{Do} R. Dorfman, The detection of defective members of large populations, \emph{Ann. Math. Statist.} \textbf{14} (1943), 436--440.
+\bibitem{LL} N. C. Landolfi and S. Lall, Optimal Dorfman group testing for symmetric distributions, arXiv:2308.11050.
+\bibitem{Un} P. Ungar, The cutoff point for group testing, \emph{Comm. Pure Appl. Math.} \textbf{13} (1960), 49--54.
+\bibitem{YH} Y. C. Yao and F. K. Hwang, Individual testing of independent items in optimal group testing, \emph{Probab. Engrg. Inform. Sci.} \textbf{2} (1988), 23--29.
+\end{thebibliography}
+\end{document}
