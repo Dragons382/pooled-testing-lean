@@ -1,0 +1,298 @@
+info: pooled_testing: no previous manifest, creating one from scratch
+info: mathlib: materializing new dependency
+info: mathlib: fetching revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' from https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+info: toolchain not updated; already up-to-date
+info: plausible: materializing new dependency
+info: plausible: fetching revision '054b228ce0ac61d767c6e71ba73a24728f191b72' from https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '054b228ce0ac61d767c6e71ba73a24728f191b72'
+info: LeanSearchClient: materializing new dependency
+info: LeanSearchClient: fetching revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9' from https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+info: importGraph: materializing new dependency
+info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+info: proofwidgets: materializing new dependency
+info: proofwidgets: fetching revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203' from https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+info: aesop: materializing new dependency
+info: aesop: fetching revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a' from https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+info: Qq: materializing new dependency
+info: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+info: batteries: materializing new dependency
+info: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+info: Cli: materializing new dependency
+info: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'
+info: mathlib: running post-update hooks
+✔ [1/7] Built Cache.Cli (241ms)
+✔ [3/7] Built Cache.Lean (260ms)
+✔ [8/61] Built Cache.Env (241ms)
+✔ [10/61] Built Cache.Cli:c.o (217ms)
+✔ [11/61] Built Cache.Lean:c.o (218ms)
+✔ [12/61] Built Cache.Infra (177ms)
+✔ [14/61] Built Cache.Env:c.o (81ms)
+✔ [15/61] Built Batteries.Tactic.OpenPrivate (459ms)
+✔ [17/61] Built Cache.Infra:c.o (80ms)
+✔ [18/61] Built Cache.Location (216ms)
+✔ [20/61] Built Cache.Location:c.o (102ms)
+✔ [21/61] Built Batteries.Tactic.OpenPrivate:c.o (357ms)
+✔ [22/61] Built Cache.IO (507ms)
+✔ [24/61] Built Cache.Hashing (268ms)
+✔ [26/61] Built Cache.Hashing:c.o (199ms)
+✔ [27/61] Built Cache.IO:c.o (523ms)
+✔ [28/61] Built Cache.Requests (614ms)
+✔ [30/61] Built Cache.Marker (206ms)
+✔ [32/61] Built Cache.Marker:c.o (75ms)
+✔ [33/61] Built Cache.Upload.Curl (331ms)
+✔ [35/61] Built Cache.Upload.Rclone (337ms)
+✔ [37/61] Built Cache.Query (355ms)
+✔ [39/61] Built Cache.Upload.Curl:c.o (97ms)
+✔ [40/61] Built Cache.Upload.Rclone:c.o (114ms)
+✔ [41/61] Built Cache.Query:c.o (122ms)
+✔ [42/61] Built Cache.Upload.Azure (300ms)
+✔ [44/61] Built Cache.Upload.S3 (338ms)
+✔ [46/61] Built Cache.Warning (331ms)
+✔ [48/61] Built Cache.Requests:c.o (935ms)
+✔ [49/61] Built Cache.Upload.Azure:c.o (70ms)
+✔ [50/61] Built Cache.Upload.Defs (203ms)
+✔ [52/61] Built Cache.Upload.S3:c.o (116ms)
+✔ [53/61] Built Cache.Warning:c.o (123ms)
+✔ [54/61] Built Cache.Upload.Defs:c.o (75ms)
+✔ [55/61] Built Cache.Upload (191ms)
+✔ [57/61] Built Cache.Upload:c.o (62ms)
+✔ [58/61] Built Cache.Main (355ms)
+✔ [60/61] Built Cache.Main:c.o (316ms)
+✔ [61/61] Built cache:exe (838ms)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 9116 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 9116 already-cached file(s)
+Completed successfully in 11195 ms!
+PooledTestingScopeAudit.lean:55:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:60:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:65:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:70:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:90:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:95:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:100:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:105:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:110:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:115:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:722:8: warning: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PooledTestingScopeAudit.lean:924:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:944:0: warning: automatically included section variable(s) unused in theorem `PooledTesting.askAll_spec`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PooledTestingScopeAudit.lean:1085:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:1087:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1092:60: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1098:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:1107:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:1108:71: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1114:58: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1116:69: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1121:51: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1127:51: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PooledTestingScopeAudit.lean:1136:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1137:47: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1138:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1140:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PooledTestingScopeAudit.lean:1006:0: warning: automatically included section variable(s) unused in theorem `PooledTesting.lastTwo_spec`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PooledTestingScopeAudit.lean:1231:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+PooledTestingScopeAudit.lean:1253:0: warning: automatically included section variable(s) unused in theorem `PooledTesting.card_ins`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PooledTestingScopeAudit.lean:1256:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PooledTestingScopeAudit.lean:1257:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+PooledTestingScopeAudit.lean:1256:6: warning: Unused tactic linter: `exact Finset.card_insert_of_not_mem h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+PooledTestingScopeAudit.lean:1257:6: warning: Unused tactic linter: `simp [h]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PooledTesting.saving_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PooledTesting.pooling_useless_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PooledTesting.exchangeable_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PooledTesting.ungar_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PooledTesting.saving_bound {α : Type} [Fintype.{0} α] [DecidableEq.{1} α] (μ : Finset.{0} α → Real)
+  (hμ :
+    ∀ (x : Finset.{0} α),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (μ x))
+  (hsum : @Eq.{1} Real (∑ x, μ x) (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (T : PooledTesting.Strategy α) (hT : @PooledTesting.Strategy.Correct α inst✝ T) :
+  @LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{0} α inst✝¹))
+    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@PooledTesting.expected α inst✝¹ inst✝ μ T)
+      (∑ x,
+        ∑
+          i ∈
+            @compl.{0} (Finset.{0} α)
+              (@BooleanAlgebra.toCompl.{0} (Finset.{0} α) (@Finset.booleanAlgebra.{0} α inst✝¹ inst✝)) x,
+          @PooledTesting.loss α inst✝¹ inst✝ μ i x))
+'PooledTesting.saving_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+PooledTesting.pooling_useless_iff {α : Type} [Fintype.{0} α] [DecidableEq.{1} α] (μ : Finset.{0} α → Real)
+  (hμ :
+    ∀ (x : Finset.{0} α),
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (μ x))
+  (hsum : @Eq.{1} Real (∑ x, μ x) (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))) :
+  Iff
+    (∀ (T : PooledTesting.Strategy α),
+      @PooledTesting.Strategy.Correct α inst✝ T →
+        @LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{0} α inst✝¹))
+          (@PooledTesting.expected α inst✝¹ inst✝ μ T))
+    (@PooledTesting.PairRule α inst✝ μ)
+'PooledTesting.pooling_useless_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+PooledTesting.exchangeable_rule {α : Type} [Fintype.{0} α] [DecidableEq.{1} α] (w : Nat → Real) :
+  Iff (@PooledTesting.PairRule α inst✝ fun x => w (@Finset.card.{0} α x))
+    (∀ (m : Nat),
+      @LE.le.{0} Nat instLENat
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@Fintype.card.{0} α inst✝¹) →
+        @LE.le.{0} Real Real.instLE (w m)
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+            (w
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (w
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) m
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+'PooledTesting.exchangeable_rule' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+PooledTesting.ungar_cutoff {α : Type} [Fintype.{0} α] [DecidableEq.{1} α] (p q : Real)
+  (hp : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) p)
+  (hq : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) q)
+  (hpq :
+    @Eq.{1} Real (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) p q)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+  (hn :
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@Fintype.card.{0} α inst✝)) :
+  Iff
+    (∀ (T : PooledTesting.Strategy α),
+      @PooledTesting.Strategy.Correct α inst✝¹ T →
+        @LE.le.{0} Real Real.instLE (@Nat.cast.{0} Real Real.instNatCast (@Fintype.card.{0} α inst✝))
+          (@PooledTesting.expected α inst✝ inst✝¹
+            (fun x =>
+              @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) p
+                  (@Finset.card.{0} α x))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) (@Fintype.card.{0} α inst✝)
+                    (@Finset.card.{0} α x))))
+            T))
+    (@LE.le.{0} Real Real.instLE
+      (@HPow.hPow.{0, 0, 0} Real Nat Real
+        (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) q
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      p)
+'PooledTesting.ungar_cutoff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+
+LEAN EXIT: 0
+CLEAN AXIOM AUDITS: 4/4
+ELAPSED: 52.86s
